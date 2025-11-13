@@ -15,6 +15,8 @@ public class Test {
         tesztAlapAllapotBeallitas();
         tesztKozepsoMezoKetszeriKattintas();
         tesztSarokKattintasCsakElhetoSzomszedokatValt();
+        tesztVeletlenAllapotBeallitasNullazKattintast();
+        System.out.println("Minden teszt sikeresen lefutott!");
     }
 
     private static void tesztAlapAllapotBeallitas() {
@@ -48,6 +50,16 @@ public class Test {
         ellenoriz("Sarokra kattintva az egy sorral lejjebb lévő szomszédnak világítania kell.", Boolean.TRUE.equals(aktualisAllapot.get(pozicioIndexe(1, 0))));
         ellenoriz("Sarokra kattintva a jobb oldali szomszédnak világítania kell.", Boolean.TRUE.equals(aktualisAllapot.get(pozicioIndexe(0, 1))));
         ellenoriz("Sarokra kattintva más mező nem világíthat.", vilagitCsakMegadottMezok(aktualisAllapot, new int[]{pozicioIndexe(0, 0), pozicioIndexe(1, 0), pozicioIndexe(0, 1)}));
+    }
+    
+    private static void tesztVeletlenAllapotBeallitasNullazKattintast() {
+        JatekterController vezerlo = new JatekterController();
+        vezerlo.alapAllapotBeallitasa();
+        vezerlo.mezoreKattintas(0, 1);
+        ellenoriz("Egy kattintás után a kattintásszámláló nem lehet nulla.", vezerlo.getKattintasokSzama() == 1);
+        vezerlo.veletlenAllapotBeallitasa();
+        ellenoriz("Véletlen állapot beállítása után a kattintásszámlálónak nullára kell visszaállnia.", vezerlo.getKattintasokSzama() == 0);
+        ellenoriz("Véletlen állapot beállításakor is kilenc mezőnek kell lennie.", vezerlo.getAktualisAllapot().size() == 9);
     }
     
     private static int pozicioIndexe(int sor, int oszlop) {
