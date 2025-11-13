@@ -64,7 +64,7 @@ public class JatekterController {
     }
 
     public boolean nyertesAllapot() {
-        return modell.mindenLampaLeoltva();
+        return modell.mindenLampaFelkapcsolva();
     }
 
     public boolean isLampaVilagit(int sorIndex, int oszlopIndex) {

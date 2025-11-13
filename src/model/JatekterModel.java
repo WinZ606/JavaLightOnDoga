@@ -74,16 +74,20 @@ public class JatekterModel {
         feltoltLampak(false);
     }
 
-    public boolean mindenLampaLeoltva() {
+    public void mindentFelkapcsol() {
+        feltoltLampak(true);
+    }
+
+    public boolean mindenLampaFelkapcsolva() {
         for (Boolean vilagit : lampakAllapota) {
-            if (Boolean.TRUE.equals(vilagit)) {
+            if (!Boolean.TRUE.equals(vilagit)) {
                 return false;
             }
         }
         return true;
     }
     
-        private void feltoltLampak(boolean alapAllapot) {
+    private void feltoltLampak(boolean alapAllapot) {
         lampakAllapota = new ArrayList<>();
         int lampakSzama = PALYA_MERET * PALYA_MERET;
         for (int index = 0; index < lampakSzama; index++) {

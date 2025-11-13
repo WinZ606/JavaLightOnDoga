@@ -302,7 +302,12 @@ public class GUI extends javax.swing.JFrame {
 
     private void ellenorziNyertAllapot() {
         if (vezerlo.nyertesAllapot()) {
-            JOptionPane.showMessageDialog(this, "Gratulálok, minden lámpa kialudt!", "LightOn", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Nyertél!\nMinden lámpa világít.",
+                    "Győzelem",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
         }
     }
     

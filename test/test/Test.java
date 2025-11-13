@@ -29,7 +29,7 @@ public class Test {
         ellenoriz("Az alapállapotban kilenc mezőnek kell lennie.", allapot.size() == 9);
         ellenoriz("Az alapállapotban minden lámpának sötétnek kell lennie.", osszesitVilagitokSzama(allapot) == 0);
         ellenoriz("Az alapállapot beállítása után a kattintásszámlálónak nullát kell mutatnia.", vezerlo.getKattintasokSzama() == 0);
-        ellenoriz("Az alapállapotnak nyertes állapotnak kell lennie.", vezerlo.nyertesAllapot());
+        ellenoriz("Az alapállapotnak nem szabad győzelmet jeleznie.", !vezerlo.nyertesAllapot());
     }
 
     private static void tesztKozepsoMezoKetszeriKattintas() {
@@ -40,7 +40,7 @@ public class Test {
         List<Boolean> aktualisAllapot = vezerlo.getAktualisAllapot();
         ellenoriz("Két kattintás után a kattintásszámlálónak kettőt kell mutatnia.", vezerlo.getKattintasokSzama() == 2);
         ellenoriz("Két kattintás után minden mezőnek vissza kell térnie a sötét állapotba.", osszesitVilagitokSzama(aktualisAllapot) == 0);
-        ellenoriz("Két kattintás után ismét nyertes állapotot kell jeleznie a modellnek.", vezerlo.nyertesAllapot());
+        ellenoriz("Két kattintás után nem szabad győzelmet jeleznie a modellnek.", !vezerlo.nyertesAllapot());
     }
     
     private static void tesztSarokKattintasCsakElhetoSzomszedokatValt() {
@@ -76,10 +76,14 @@ public class Test {
         modell.setKattintasSzamlalo(5);
         ellenoriz("Vegyes állapotban a nyertes állapotnak hamisnak kell lennie.", !vezerlo.nyertesAllapot());
         ellenoriz("Vegyes állapotban a kattintásszámláló értékét meg kell őrizni.", vezerlo.getKattintasokSzama() == 5);
-        modell.mindentLeolt();
+        modell.setLampakAllapota(letrehozAllapot(new boolean[]{
+            true, true, true,
+            true, true, true,
+            true, true, true
+        }));
         modell.setKattintasSzamlalo(0);
-        ellenoriz("Mindent leoltva a nyertes állapotnak igaznak kell lennie.", vezerlo.nyertesAllapot());
-        ellenoriz("Mindent leoltva a kattintásszámlálónak nullának kell lennie.", vezerlo.getKattintasokSzama() == 0);
+        ellenoriz("Minden lámpát felkapcsolva győzelemnek kell bekövetkeznie.", vezerlo.nyertesAllapot());
+        ellenoriz("Győzelemkor a kattintásszámlálót a teszt nullára állította, ezt a modellnek engednie kell.", vezerlo.getKattintasokSzama() == 0);
     }
     
     private static List<Boolean> letrehozAllapot(boolean[] allapotTomb) {
