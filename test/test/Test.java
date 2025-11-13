@@ -1,7 +1,9 @@
 package test;
 
 import controller.JatekterController;
+import java.util.ArrayList;
 import java.util.List;
+import model.JatekterModel;
 
 
 
@@ -16,6 +18,7 @@ public class Test {
         tesztKozepsoMezoKetszeriKattintas();
         tesztSarokKattintasCsakElhetoSzomszedokatValt();
         tesztVeletlenAllapotBeallitasNullazKattintast();
+        tesztNyertesAllapotFelismereseEsVisszaallitasa();
         System.out.println("Minden teszt sikeresen lefutott!");
     }
 
@@ -60,6 +63,31 @@ public class Test {
         vezerlo.veletlenAllapotBeallitasa();
         ellenoriz("Véletlen állapot beállítása után a kattintásszámlálónak nullára kell visszaállnia.", vezerlo.getKattintasokSzama() == 0);
         ellenoriz("Véletlen állapot beállításakor is kilenc mezőnek kell lennie.", vezerlo.getAktualisAllapot().size() == 9);
+    }
+    
+    private static void tesztNyertesAllapotFelismereseEsVisszaallitasa() {
+        JatekterController vezerlo = new JatekterController();
+        JatekterModel modell = vezerlo.getModell();
+        modell.setLampakAllapota(letrehozAllapot(new boolean[]{
+            true, false, false,
+            false, true, false,
+            false, false, true
+        }));
+        modell.setKattintasSzamlalo(5);
+        ellenoriz("Vegyes állapotban a nyertes állapotnak hamisnak kell lennie.", !vezerlo.nyertesAllapot());
+        ellenoriz("Vegyes állapotban a kattintásszámláló értékét meg kell őrizni.", vezerlo.getKattintasokSzama() == 5);
+        modell.mindentLeolt();
+        modell.setKattintasSzamlalo(0);
+        ellenoriz("Mindent leoltva a nyertes állapotnak igaznak kell lennie.", vezerlo.nyertesAllapot());
+        ellenoriz("Mindent leoltva a kattintásszámlálónak nullának kell lennie.", vezerlo.getKattintasokSzama() == 0);
+    }
+    
+    private static List<Boolean> letrehozAllapot(boolean[] allapotTomb) {
+        List<Boolean> allapot = new ArrayList<>();
+        for (boolean vilagit : allapotTomb) {
+            allapot.add(vilagit);
+        }
+        return allapot;
     }
     
     private static int pozicioIndexe(int sor, int oszlop) {
