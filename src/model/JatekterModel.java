@@ -48,4 +48,57 @@ public class JatekterModel {
         lampakAllapota = new ArrayList<>(ujAllapot);
     }
     
+    
+    public boolean isLampaVilagit(int sorIndex, int oszlopIndex) {
+        ellenorizKoordinatat(sorIndex, oszlopIndex);
+        int index = pozicioIndexe(sorIndex, oszlopIndex);
+        return lampakAllapota.get(index);
+    }
+
+    public void setLampaAllapot(int sorIndex, int oszlopIndex, boolean vilagit) {
+        ellenorizKoordinatat(sorIndex, oszlopIndex);
+        int index = pozicioIndexe(sorIndex, oszlopIndex);
+        lampakAllapota.set(index, vilagit);
+    }
+
+    public void valtLampaAllapotot(int sorIndex, int oszlopIndex) {
+        boolean jelenlegi = isLampaVilagit(sorIndex, oszlopIndex);
+        setLampaAllapot(sorIndex, oszlopIndex, !jelenlegi);
+    }
+
+    public void novelKattintasSzamlalo() {
+        kattintasSzamlalo++;
+    }
+
+    public void mindentLeolt() {
+        feltoltLampak(false);
+    }
+
+    public boolean mindenLampaLeoltva() {
+        for (Boolean vilagit : lampakAllapota) {
+            if (Boolean.TRUE.equals(vilagit)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
+        private void feltoltLampak(boolean alapAllapot) {
+        lampakAllapota = new ArrayList<>();
+        int lampakSzama = PALYA_MERET * PALYA_MERET;
+        for (int index = 0; index < lampakSzama; index++) {
+            lampakAllapota.add(alapAllapot);
+        }
+    }
+
+    private void ellenorizKoordinatat(int sorIndex, int oszlopIndex) {
+        if (sorIndex < 0 || sorIndex >= PALYA_MERET || oszlopIndex < 0 || oszlopIndex >= PALYA_MERET) {
+            throw new IllegalArgumentException("Érvénytelen koordináta.");
+        }
+    }
+
+    private int pozicioIndexe(int sorIndex, int oszlopIndex) {
+        return sorIndex * PALYA_MERET + oszlopIndex;
+    }
+    
 }
