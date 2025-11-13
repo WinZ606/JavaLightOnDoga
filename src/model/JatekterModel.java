@@ -10,8 +10,8 @@ public class JatekterModel {
     private int kattintasSzamlalo;
     
     public JatekterModel() {
-        lampakAllapota = new ArrayList<>();
         kattintasSzamlalo = 0;
+        feltoltLampak(false);
     }  
     
     public int getOldalHossz() {
