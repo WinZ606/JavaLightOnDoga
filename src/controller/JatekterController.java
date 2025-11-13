@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import model.JatekterModel;
 
@@ -36,6 +38,37 @@ public class JatekterController {
         modell.valtLampaAllapotot(sorIndex, oszlopIndex);
         kapcsolSzomszedokat(sorIndex, oszlopIndex);
         modell.novelKattintasSzamlalo();
+    }
+    
+    public void alapAllapotBeallitasa() {
+        modell.mindentLeolt();
+        modell.setKattintasSzamlalo(0);
+    }
+
+    public void veletlenAllapotBeallitasa() {
+        List<Boolean> ujAllapot = new ArrayList<>();
+        int lampakSzama = modell.getLampakSzama();
+        for (int index = 0; index < lampakSzama; index++) {
+            ujAllapot.add(veletlen.nextBoolean());
+        }
+        modell.setLampakAllapota(ujAllapot);
+        modell.setKattintasSzamlalo(0);
+    }
+
+    public int getKattintasokSzama() {
+        return modell.getKattintasSzamlalo();
+    }
+
+    public List<Boolean> getAktualisAllapot() {
+        return modell.getLampakAllapota();
+    }
+
+    public boolean nyertesAllapot() {
+        return modell.mindenLampaLeoltva();
+    }
+
+    public boolean isLampaVilagit(int sorIndex, int oszlopIndex) {
+        return modell.isLampaVilagit(sorIndex, oszlopIndex);
     }
     
     private void kapcsolSzomszedokat(int sorIndex, int oszlopIndex) {
