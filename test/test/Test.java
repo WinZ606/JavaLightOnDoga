@@ -9,11 +9,11 @@ public class Test {
     
     public static void main(String[] args) {
         futtatTeszteket();
-        tesztAlapAllapotBeallitas();
     }
 
     private static void futtatTeszteket() {
-        
+        tesztAlapAllapotBeallitas();
+        tesztKozepsoMezoKetszeriKattintas();
     }
 
     private static void tesztAlapAllapotBeallitas() {
@@ -26,6 +26,17 @@ public class Test {
         ellenoriz("Az alapállapotnak nyertes állapotnak kell lennie.", vezerlo.nyertesAllapot());
     }
 
+    private static void tesztKozepsoMezoKetszeriKattintas() {
+        JatekterController vezerlo = new JatekterController();
+        vezerlo.alapAllapotBeallitasa();
+        vezerlo.mezoreKattintas(1, 1);
+        vezerlo.mezoreKattintas(1, 1);
+        List<Boolean> aktualisAllapot = vezerlo.getAktualisAllapot();
+        ellenoriz("Két kattintás után a kattintásszámlálónak kettőt kell mutatnia.", vezerlo.getKattintasokSzama() == 2);
+        ellenoriz("Két kattintás után minden mezőnek vissza kell térnie a sötét állapotba.", osszesitVilagitokSzama(aktualisAllapot) == 0);
+        ellenoriz("Két kattintás után ismét nyertes állapotot kell jeleznie a modellnek.", vezerlo.nyertesAllapot());
+    }
+    
     private static int osszesitVilagitokSzama(List<Boolean> allapot) {
         int vilagitokSzama = 0;
         for (Boolean vilagit : allapot) {
