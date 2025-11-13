@@ -6,9 +6,14 @@ package view;
 
 import controller.JatekterController;
 import java.awt.Color;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
@@ -262,6 +267,8 @@ public class GUI extends javax.swing.JFrame {
             vezerlo.alapAllapotBeallitasa();
             frissitMegjelenites();
         });
+        jMenuItemMentes.addActionListener(evt -> fajlMentese());
+        jMenuItemBetoltes.addActionListener(evt -> fajlBetoltese());
     }
 
     private void kezeliMezoKattintas(int pozicio) {
@@ -291,6 +298,78 @@ public class GUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Gratulálok, minden lámpa kialudt!", "LightOn", JOptionPane.INFORMATION_MESSAGE);
         }
     }
+    
+    
+    private void fajlMentese() {
+        JFileChooser valaszto = new JFileChooser();
+        if (valaszto.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+            File cel = valaszto.getSelectedFile();
+            mentes(cel);
+        }
+    }
+
+    private void fajlBetoltese() {
+        JFileChooser valaszto = new JFileChooser();
+        if (valaszto.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            File forras = valaszto.getSelectedFile();
+            betoltes(forras);
+        }
+    }
+
+    private void mentes(File cel) {
+        try (FileWriter iro = new FileWriter(cel)) {
+            StringBuilder lampak = new StringBuilder();
+            for (Boolean vilagit : vezerlo.getAktualisAllapot()) {
+                lampak.append(vilagit ? '1' : '0');
+            }
+            iro.write(vezerlo.getKattintasokSzama() + ";" + lampak);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Nem sikerült menteni: " + ex.getMessage(), "Hiba", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void betoltes(File forras) {
+        try (FileReader olvaso = new FileReader(forras)) {
+            StringBuilder tartalom = new StringBuilder();
+            int karakter;
+            while ((karakter = olvaso.read()) != -1) {
+                char betu = (char) karakter;
+                if (betu != '\n' && betu != '\r') {
+                    tartalom.append(betu);
+                }
+            }
+            String sor = tartalom.toString();
+            if (sor.isEmpty()) {
+                throw new IOException("Üres fájl.");
+            }
+            String[] adatok = sor.split(";");
+            if (adatok.length != 2) {
+                throw new IOException("Hibás formátum.");
+            }
+            int kattintas = Integer.parseInt(adatok[0].trim());
+            String lampak = adatok[1].trim();
+            if (lampak.length() != mezok.size()) {
+                throw new IOException("Nem megfelelő lámpaszám.");
+            }
+            List<Boolean> ujAllapot = new ArrayList<>();
+            for (int index = 0; index < lampak.length(); index++) {
+                char jel = lampak.charAt(index);
+                if (jel == '1') {
+                    ujAllapot.add(Boolean.TRUE);
+                } else if (jel == '0') {
+                    ujAllapot.add(Boolean.FALSE);
+                } else {
+                    throw new IOException("Ismeretlen jel a fájlban.");
+                }
+            }
+            vezerlo.getModell().setLampakAllapota(ujAllapot);
+            vezerlo.getModell().setKattintasSzamlalo(kattintas);
+            frissitMegjelenites();
+        } catch (IOException | NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Nem sikerült betölteni: " + ex.getMessage(), "Hiba", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     
     /**
      * @param args the command line arguments
