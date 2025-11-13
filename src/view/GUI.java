@@ -82,7 +82,7 @@ public class GUI extends javax.swing.JFrame {
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
         jMenuItemKilepes = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("LightOn");
 
         Jatekterpnl.setBorder(javax.swing.BorderFactory.createTitledBorder("Játéktér"));
@@ -229,7 +229,7 @@ public class GUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jTextFieldLepesek, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -269,6 +269,13 @@ public class GUI extends javax.swing.JFrame {
         });
         jMenuItemMentes.addActionListener(evt -> fajlMentese());
         jMenuItemBetoltes.addActionListener(evt -> fajlBetoltese());
+        jMenuItemKilepes.addActionListener(evt -> kilepesMegerositese());
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                kilepesMegerositese();
+            }
+        });
     }
 
     private void kezeliMezoKattintas(int pozicio) {
@@ -369,7 +376,13 @@ public class GUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Nem sikerült betölteni: " + ex.getMessage(), "Hiba", JOptionPane.ERROR_MESSAGE);
         }
     }
-
+    
+    private void kilepesMegerositese() {
+        int valasz = JOptionPane.showConfirmDialog(this, "Biztosan kilépsz?", "Kilépés", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (valasz == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
     
     /**
      * @param args the command line arguments
