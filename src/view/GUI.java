@@ -9,6 +9,7 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -39,6 +40,8 @@ public class GUI extends javax.swing.JFrame {
         mezok.add(jButton9);
         kikapcsoltSzin = new Color(102, 102, 102);
         bekapcsoltSzin = new Color(255, 204, 0);
+        hozzarendelEsemnyek();
+        frissitMegjelenites();
     }
 
     /**
@@ -242,6 +245,53 @@ public class GUI extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void hozzarendelEsemnyek() {
+        for (int index = 0; index < mezok.size(); index++) {
+            final int pozicio = index;
+            mezok.get(index).addActionListener(evt -> kezeliMezoKattintas(pozicio));
+        }
+        Alapbtn.addActionListener(evt -> {
+            vezerlo.alapAllapotBeallitasa();
+            frissitMegjelenites();
+        });
+        Randombtn.addActionListener(evt -> {
+            vezerlo.veletlenAllapotBeallitasa();
+            frissitMegjelenites();
+        });
+        Ujrabtn.addActionListener(evt -> {
+            vezerlo.alapAllapotBeallitasa();
+            frissitMegjelenites();
+        });
+    }
+
+    private void kezeliMezoKattintas(int pozicio) {
+        int oldal = vezerlo.getModell().getOldalHossz();
+        int sor = pozicio / oldal;
+        int oszlop = pozicio % oldal;
+        vezerlo.mezoreKattintas(sor, oszlop);
+        frissitMegjelenites();
+        ellenorziNyertAllapot();
+    }
+
+    private void frissitMegjelenites() {
+        List<Boolean> allapot = vezerlo.getAktualisAllapot();
+        for (int index = 0; index < mezok.size(); index++) {
+            boolean vilagit = allapot.get(index);
+            szinBeallitasa(mezok.get(index), vilagit);
+        }
+        jTextFieldLepesek.setText(Integer.toString(vezerlo.getKattintasokSzama()));
+    }
+
+    private void szinBeallitasa(JButton gomb, boolean vilagit) {
+        gomb.setBackground(vilagit ? bekapcsoltSzin : kikapcsoltSzin);
+    }
+
+    private void ellenorziNyertAllapot() {
+        if (vezerlo.nyertesAllapot()) {
+            JOptionPane.showMessageDialog(this, "Gratulálok, minden lámpa kialudt!", "LightOn", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
