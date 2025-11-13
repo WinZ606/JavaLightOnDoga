@@ -9,16 +9,16 @@
             <Property name="text" type="java.lang.String" value="F&#xe1;jl"/>
           </Properties>
           <SubComponents>
-            <Menu class="javax.swing.JMenu" name="jMenuMentes">
+            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemMentes">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Ment&#xe9;s"/>
               </Properties>
-            </Menu>
-            <Menu class="javax.swing.JMenu" name="jMenuBetoltes">
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemBetoltes">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Bet&#xf6;lt&#xe9;s"/>
               </Properties>
-            </Menu>
+            </MenuItem>
             <MenuItem class="javax.swing.JPopupMenu$Separator" name="jSeparator1">
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="jMenuItemKilepes">

@@ -4,17 +4,41 @@
  */
 package view;
 
+import controller.JatekterController;
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JButton;
+
 /**
  *
  * @author DezsőVinceAndrás(Szf
  */
 public class GUI extends javax.swing.JFrame {
 
+    private final JatekterController vezerlo;
+    private final List<JButton> mezok;
+    private final Color kikapcsoltSzin;
+    private final Color bekapcsoltSzin;
+    
     /**
      * Creates new form GUI
      */
     public GUI() {
         initComponents();
+        vezerlo = new JatekterController();
+        mezok = new ArrayList<>();
+        mezok.add(jButton1);
+        mezok.add(jButton2);
+        mezok.add(jButton3);
+        mezok.add(jButton4);
+        mezok.add(jButton5);
+        mezok.add(jButton6);
+        mezok.add(jButton7);
+        mezok.add(jButton8);
+        mezok.add(jButton9);
+        kikapcsoltSzin = new Color(102, 102, 102);
+        bekapcsoltSzin = new Color(255, 204, 0);
     }
 
     /**
@@ -45,8 +69,8 @@ public class GUI extends javax.swing.JFrame {
         Ujrabtn = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenuFajl = new javax.swing.JMenu();
-        jMenuMentes = new javax.swing.JMenu();
-        jMenuBetoltes = new javax.swing.JMenu();
+        jMenuItemMentes = new javax.swing.JMenuItem();
+        jMenuItemBetoltes = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
         jMenuItemKilepes = new javax.swing.JMenuItem();
 
@@ -168,11 +192,11 @@ public class GUI extends javax.swing.JFrame {
 
         jMenuFajl.setText("Fájl");
 
-        jMenuMentes.setText("Mentés");
-        jMenuFajl.add(jMenuMentes);
+        jMenuItemMentes.setText("Mentés");
+        jMenuFajl.add(jMenuItemMentes);
 
-        jMenuBetoltes.setText("Betöltés");
-        jMenuFajl.add(jMenuBetoltes);
+        jMenuItemBetoltes.setText("Betöltés");
+        jMenuFajl.add(jMenuItemBetoltes);
         jMenuFajl.add(jSeparator1);
 
         jMenuItemKilepes.setText("Kilépés");
@@ -270,10 +294,10 @@ public class GUI extends javax.swing.JFrame {
     private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenu jMenuBetoltes;
     private javax.swing.JMenu jMenuFajl;
+    private javax.swing.JMenuItem jMenuItemBetoltes;
     private javax.swing.JMenuItem jMenuItemKilepes;
-    private javax.swing.JMenu jMenuMentes;
+    private javax.swing.JMenuItem jMenuItemMentes;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JTextField jTextFieldLepesek;
